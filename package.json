@@ -1,14 +1,20 @@
 {
   "name": "snippable",
-  "version": "0.1.1",
+  "version": "1.0.1",
   "description": "Parse human-writable multipart documents",
-  "main": "./index",
+  "main": "./index.mjs",
+  "type": "module",
   "scripts": {
-    "test": "./test/index"
+    "test": "./test/index.js"
   },
+  "files": [
+    "README.md",
+    "LICENSE.txt",
+    "index.mjs"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/bleroy/snippable.js.git"
+    "url": "git+https://github.com/bleroy/snippable.js.git"
   },
   "keywords": [
     "human-writable",
@@ -21,11 +27,6 @@
     "url": "https://github.com/bleroy/snippable.js/issues"
   },
   "homepage": "https://github.com/bleroy/snippable.js",
-  "devDependencies": {
-    "chai": "^1.10.0",
-    "mocha": "^2.1.0"
-  },
-  "dependencies": {
-    "yamljs": "^0.2.1"
-  }
+  "devDependencies": {},
+  "dependencies": {}
 }
