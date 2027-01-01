@@ -49,7 +49,7 @@ export default class Snippable {
   async *parse(text, formatsOrFileName) {
     const splitExpression = /^-8<-+(-\^-([^-]+)-+)?(-v-([^-]+)-+)?-+$/gm;
     const formats = Array.isArray(formatsOrFileName)
-      ? formatsOrFileName
+      ? [...formatsOrFileName]
       : formatsOrFileName
         ? this.getFormatsFromFileName(formatsOrFileName)
         : ['json'];
@@ -66,14 +66,14 @@ export default class Snippable {
       }
       const partSource = text.substring(current, match.index).trim();
       const format = formats[i];
-      const parser = this.parsers[format];
+      const parser = Object.hasOwn(this.parsers, format) ? this.parsers[format] : null;
       yield parser ? await parser(partSource) : partSource;
 
       current = splitExpression.lastIndex;
       i++;
     }
     const lastChunk = text.substr(current).trim();
-    const lastParser = this.parsers[formats[i]];
+    const lastParser = Object.hasOwn(this.parsers, formats[i]) ? this.parsers[formats[i]] : null;
     yield lastParser ? await lastParser(lastChunk) : lastChunk;
   }
 }

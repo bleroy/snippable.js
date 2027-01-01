@@ -120,4 +120,27 @@ the end`;
       'the end'
     ]);
   });
+
+  it("doesn't mutate the caller's formatsOrFileName array", async () => {
+    const s = new Snippable();
+    const callerFormats = ["text", "text"];
+    const doc = `hello
+-8<---^-text---v-json---
+{"b":2}`;
+
+    for await (const _ of s.parse(doc, callerFormats)) {}
+    
+    assert.deepEqual(callerFormats, ["text", "text"]);
+  });
+
+  it("doesn't resolve object prototype members as parsers", async () => {
+    const s = new Snippable();
+    const doc = `hello
+-8<---v-toString---
+world`;
+    const parts = [];
+    for await (const p of s.parse(doc, ["text"])) parts.push(p);
+
+    assert.deepEqual(parts, ["hello", "world"])
+  });
 });
